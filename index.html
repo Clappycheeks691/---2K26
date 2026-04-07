@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>IOK — Количественное мышление</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #111318;
+    --bg2:      #181b22;
+    --bg3:      #1e2029;
+    --line:     rgba(255,255,255,0.06);
+    --line2:    rgba(255,255,255,0.10);
+    --t1:       #d8dce8;
+    --t2:       #6b7080;
+    --t3:       #3d4255;
+    --sage:     #7eb8a0;
+    --sage-bg:  rgba(126,184,160,0.10);
+    --clay:     #b8957e;
+    --clay-bg:  rgba(184,149,126,0.10);
+    --slate:    #8899bb;
+    --slate-bg: rgba(136,153,187,0.10);
+    --font:     'Inter', sans-serif;
+    --mono:     'JetBrains Mono', monospace;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--t1);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 2.5rem 1.5rem 5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 900px; margin: 0 auto; }
+
+  /* HEADER */
+  .hd { margin-bottom: 2.5rem; }
+  .hd-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--t3);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .hd-title {
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+  .hd-title strong { font-weight: 600; }
+  .hd-sub { font-family: var(--mono); font-size: 13px; color: var(--t2); }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .stat { background: var(--bg2); padding: 1.25rem 1.25rem; }
+  .stat-n { font-size: 26px; font-weight: 500; line-height: 1; margin-bottom: 6px; }
+  .stat-l { font-size: 12px; color: var(--t2); font-family: var(--mono); }
+  .c-sage  { color: var(--sage); }
+  .c-slate { color: var(--slate); }
+  .c-clay  { color: var(--clay); }
+  .c-t1    { color: var(--t1); }
+
+  /* PROGRESS */
+  .progress { margin-bottom: 2.5rem; }
+  .prog-row { margin-bottom: 1rem; }
+  .prog-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--t2);
+  }
+  .prog-track { height: 4px; background: var(--bg3); border-radius: 99px; overflow: hidden; }
+  .prog-bar { height: 100%; border-radius: 99px; width: 0%; transition: width 0.8s ease; }
+  .bar-pages { background: var(--sage); }
+  .bar-eff   { background: var(--clay); }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .leg-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--t2); font-family: var(--mono); }
+  .leg-pip { width: 22px; height: 3px; border-radius: 99px; }
+
+  /* SECTION LABEL */
+  .sec-label {
+    font-size: 11px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--t3);
+    padding: 1.5rem 0 0.75rem;
+  }
+
+  /* TABLE — desktop/landscape iPad */
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    font-size: 11px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--t3);
+    font-weight: 400;
+    text-align: left;
+    padding: 0 12px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  thead th.c { text-align: center; }
+  thead th.r { text-align: right; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background 0.12s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--bg2); }
+  tbody tr:active { background: var(--bg3); }
+  tbody tr.faded { opacity: 0.28; cursor: default; }
+  tbody tr.faded:hover, tbody tr.faded:active { background: transparent; }
+  tbody tr.crossed td.crossable { text-decoration: line-through; color: var(--t3); }
+
+  tbody td {
+    padding: 14px 12px;
+    font-size: 15px;
+    vertical-align: middle;
+  }
+  .c-col { text-align: center; }
+  .r-col { text-align: right; }
+
+  .td-icon { width: 36px; font-size: 18px; }
+  .td-name { font-weight: 400; color: var(--t1); }
+  .td-pages { font-family: var(--mono); font-size: 12px; color: var(--t2); white-space: nowrap; }
+  .td-n { font-family: var(--mono); font-size: 14px; }
+  .td-day { font-family: var(--mono); font-size: 12px; color: var(--t2); }
+
+  /* pips */
+  .pips { display: inline-flex; gap: 4px; align-items: center; }
+  .pip { width: 7px; height: 7px; border-radius: 50%; background: var(--line2); }
+  .pip.on-sage  { background: var(--sage); }
+  .pip.on-clay  { background: var(--clay); }
+  .pip.on-slate { background: var(--slate); }
+
+  /* effort tag */
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--line2);
+    color: var(--t2);
+  }
+  .tag-sage  { color: var(--sage);  border-color: rgba(126,184,160,0.28); background: var(--sage-bg); }
+  .tag-clay  { color: var(--clay);  border-color: rgba(184,149,126,0.28); background: var(--clay-bg); }
+  .tag-slate { color: var(--slate); border-color: rgba(136,153,187,0.28); background: var(--slate-bg); }
+
+  /* status */
+  .st {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .st-done   { color: var(--sage);  background: var(--sage-bg); }
+  .st-active { color: var(--slate); background: var(--slate-bg); }
+  .st-wait   { color: var(--t3);    background: var(--bg3); }
+
+  /* PORTRAIT / small tablet — card mode */
+  @media (max-width: 700px) {
+    body { padding: 1.75rem 1rem 4rem; font-size: 15px; }
+    .hd-title { font-size: 26px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+
+    /* hide table header, show rows as cards */
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+
+    tbody tr {
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      grid-template-rows: auto auto;
+      gap: 4px 8px;
+      align-items: start;
+    }
+    tbody tr:hover, tbody tr:active { background: var(--bg3); border-color: var(--line2); }
+    tbody tr.faded { background: var(--bg); border-color: var(--line); }
+
+    /* icon */
+    tbody tr td:nth-child(1) {
+      grid-column: 1; grid-row: 1 / 3;
+      font-size: 20px;
+      padding: 0;
+      display: flex; align-items: center;
+    }
+    /* name */
+    tbody tr td:nth-child(2) {
+      grid-column: 2; grid-row: 1;
+      font-size: 15px; font-weight: 500;
+      padding: 0; color: var(--t1);
+    }
+    /* pages range */
+    tbody tr td:nth-child(3) {
+      grid-column: 3; grid-row: 1;
+      font-family: var(--mono); font-size: 12px;
+      color: var(--t2); padding: 0; text-align: right;
+    }
+    /* count */
+    tbody tr td:nth-child(4) {
+      display: none;
+    }
+    /* effort */
+    tbody tr td:nth-child(5) {
+      grid-column: 2; grid-row: 2;
+      padding: 0; text-align: left;
+    }
+    /* difficulty pips */
+    tbody tr td:nth-child(6) {
+      display: none;
+    }
+    /* day */
+    tbody tr td:nth-child(7) {
+      display: none;
+    }
+    /* status */
+    tbody tr td:nth-child(8) {
+      grid-column: 3; grid-row: 2;
+      padding: 0; text-align: right;
+    }
+
+    /* section header row */
+    tbody tr.section-header-row {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 1.25rem 0 0.5rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+    tbody tr.section-header-row:hover,
+    tbody tr.section-header-row:active { background: transparent; }
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-note {
+    font-size: 12px;
+    color: var(--t3);
+    font-family: var(--mono);
+    line-height: 1.9;
+  }
+  .footer-note span { color: var(--t2); }
+  .hint-click { font-size: 12px; color: var(--t3); font-family: var(--mono); text-align: right; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hd">
+    <div class="hd-eyebrow">iok · психотест · 2025</div>
+    <h1 class="hd-title"><strong>Количественное мышление</strong> — учебный план</h1>
+    <div class="hd-sub">стр. 151–330 · с коэффициентом сложности</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n c-sage"  id="s-done">0</div><div class="stat-l">сделано стр.</div></div>
+    <div class="stat"><div class="stat-n c-t1"    id="s-left">180</div><div class="stat-l">осталось стр.</div></div>
+    <div class="stat"><div class="stat-n c-clay"  id="s-eff">0</div><div class="stat-l">нагрузка (усл.)</div></div>
+    <div class="stat"><div class="stat-n c-slate" id="s-pct">0%</div><div class="stat-l">прогресс</div></div>
+  </div>
+
+  <div class="progress">
+    <div class="prog-row">
+      <div class="prog-meta"><span>страницы</span><span id="lbl-pages">0 / 180</span></div>
+      <div class="prog-track"><div class="prog-bar bar-pages" id="bar-pages"></div></div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-meta"><span>взвешенная нагрузка</span><span id="lbl-eff">0 / <span id="tot-eff">0</span></span></div>
+      <div class="prog-track"><div class="prog-bar bar-eff" id="bar-eff"></div></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg-item"><div class="leg-pip" style="background:var(--sage)"></div>лёгкая ×1.0</div>
+    <div class="leg-item"><div class="leg-pip" style="background:var(--clay)"></div>средняя ×1.5</div>
+    <div class="leg-item"><div class="leg-pip" style="background:var(--slate)"></div>сложная ×2.0</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>тема</th>
+        <th>стр.</th>
+        <th class="c">кол.</th>
+        <th class="c">нагрузка</th>
+        <th class="c">сложность</th>
+        <th class="c">день</th>
+        <th class="r">статус</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="footer">
+    <div class="footer-note">
+      <span>нагрузка</span> = страницы × коэффициент сложности<br>
+      <span>лёгко</span> — прямые вычисления ·
+      <span>средне</span> — несколько правил ·
+      <span>сложно</span> — нестандартные задачи
+    </div>
+    <div class="hint-click">нажми на строку<br>чтобы отметить ✓</div>
+  </div>
+
+</div>
+<script>
+const data = [
+  { header: "уже сделано — стр. 1–150" },
+  { e:"📖", name:"Введение",                          f:4,   t:7,   day:"—", done_already:true, d:1.0 },
+  { e:"🔢", name:"Арифметическая азбука",             f:8,   t:41,  day:"—", done_already:true, d:1.0 },
+  { e:"💡", name:"Понятие о степени числа",           f:42,  t:67,  day:"—", done_already:true, d:1.5 },
+  { e:"🔄", name:"Тождественные преобразования",      f:68,  t:78,  day:"—", done_already:true, d:1.5 },
+  { e:"⚖️", name:"Уравнения и системы уравнений",    f:79,  t:94,  day:"—", done_already:true, d:1.5 },
+  { e:"📉", name:"Неравенства и системы неравенств",  f:95,  t:110, day:"—", done_already:true, d:1.5 },
+  { e:"📝", name:"Текстовые задачи",                  f:111, t:118, day:"—", done_already:true, d:2.0 },
+  { e:"🔳", name:"Модуль действительного числа",      f:119, t:127, day:"—", done_already:true, d:1.5 },
+  { e:"✅", name:"Проверочные тесты №1 и №2",         f:128, t:135, day:"—", done_already:true, d:1.0 },
+  { e:"🔢", name:"Целые числа",                       f:136, t:150, day:"—", done_already:true, d:1.0 },
+  { header: "осталось — стр. 151–330" },
+  { e:"➕", name:"Новые действия",                    f:154, t:163, day:1,  d:1.0 },
+  { e:"🧮", name:"Часть числа. Отношения. Пропорции",f:164, t:182, day:2,  d:1.5 },
+  { e:"%",  name:"Проценты",                          f:183, t:198, day:3,  d:1.5 },
+  { e:"🧪", name:"Концентрация",                      f:199, t:208, day:4,  d:2.0 },
+  { e:"🔀", name:"Пересекающиеся части",              f:209, t:217, day:5,  d:2.0 },
+  { e:"📊", name:"Максимум-минимум",                  f:218, t:224, day:6,  d:1.5 },
+  { e:"🚗", name:"Задачи на движение",                f:225, t:241, day:7,  d:2.0 },
+  { e:"⚙️", name:"Задачи на производительность",     f:242, t:248, day:8,  d:2.0 },
+  { e:"📈", name:"Вычисление средних",                f:249, t:258, day:9,  d:1.5 },
+  { e:"🔁", name:"Числовые последовательности",       f:259, t:267, day:10, d:1.5 },
+  { e:"🎲", name:"Комбинаторика",                     f:268, t:290, day:11, d:2.0 },
+  { e:"🎯", name:"Теория вероятностей",               f:291, t:310, day:12, d:2.0 },
+  { e:"🧩", name:"Числовые ребусы",                   f:311, t:320, day:13, d:2.0 },
+  { e:"⚖️", name:"Метод весов",                       f:321, t:329, day:14, d:1.5 },
+  { e:"📋", name:"Тренировочные тесты",               f:330, t:330, day:15, d:1.0 },
+];
+
+const PAGES = 180;
+const tasks = data.filter(s => !s.header && !s.done_already);
+const TOTAL_EFF = tasks.reduce((a,s) => a + (s.t - s.f + 1) * s.d, 0);
+document.getElementById('tot-eff').textContent = Math.round(TOTAL_EFF);
+
+let done = [];
+try { done = JSON.parse(localStorage.getItem('iok_ipad_v1') || '[]'); } catch(e) {}
+function save() { try { localStorage.setItem('iok_ipad_v1', JSON.stringify(done)); } catch(e) {} }
+
+function dInfo(d) {
+  if (d <= 1.0) return { pip:'on-sage',  tag:'tag-sage',  lvl:1 };
+  if (d <= 1.5) return { pip:'on-clay',  tag:'tag-clay',  lvl:2 };
+  return               { pip:'on-slate', tag:'tag-slate', lvl:3 };
+}
+
+function pips(cls, lvl) {
+  return '<span class="pips">' + [1,2,3].map(i =>
+    `<span class="pip${i<=lvl?' '+cls:''}"></span>`).join('') + '</span>';
+}
+
+function render() {
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = '';
+  let dp = 0, de = 0;
+
+  data.forEach(s => {
+    if (s.header) {
+      const tr = document.createElement('tr');
+      tr.className = 'section-header-row';
+      tr.style.cursor = 'default';
+      tr.innerHTML = `<td colspan="8"><div class="sec-label">${s.header}</div></td>`;
+      tbody.appendChild(tr);
+      return;
+    }
+
+    const pages = s.t - s.f + 1;
+    const eff   = Math.round(pages * s.d);
+    const di    = dInfo(s.d);
+
+    if (s.done_already) {
+      const tr = document.createElement('tr');
+      tr.className = 'faded';
+      tr.innerHTML = `
+        <td class="td-icon">${s.e}</td>
+        <td class="td-name crossable">${s.name}</td>
+        <td class="td-pages crossable">${s.f}–${s.t}</td>
+        <td class="td-n c-col">${pages}</td>
+        <td class="c-col"></td>
+        <td class="c-col">${pips(di.pip, di.lvl)}</td>
+        <td class="td-day c-col">${s.day}</td>
+        <td class="r-col"><span class="st st-done">✓</span></td>`;
+      tbody.appendChild(tr);
+      return;
+    }
+
+    const i = tasks.indexOf(s);
+    const isDone   = done.includes(i);
+    const isActive = !isDone && (i === 0 || done.includes(i - 1));
+    if (isDone) { dp += pages; de += eff; }
+
+    const st = isDone
+      ? '<span class="st st-done">✓ готово</span>'
+      : isActive
+        ? '<span class="st st-active">▶ сейчас</span>'
+        : '<span class="st st-wait">ждёт</span>';
+
+    const tr = document.createElement('tr');
+    if (isDone) tr.classList.add('crossed');
+    tr.innerHTML = `
+      <td class="td-icon">${s.e}</td>
+      <td class="td-name crossable">${s.name}</td>
+      <td class="td-pages crossable">${s.f}–${s.t}</td>
+      <td class="td-n c-col crossable">${pages}</td>
+      <td class="c-col"><span class="tag ${di.tag}">${eff} усл.</span></td>
+      <td class="c-col">${pips(di.pip, di.lvl)}</td>
+      <td class="td-day c-col">д.${s.day}</td>
+      <td class="r-col">${st}</td>`;
+    tr.addEventListener('click', () => {
+      done = isDone ? done.filter(x => x !== i) : [...done, i];
+      save(); render();
+    });
+    tbody.appendChild(tr);
+  });
+
+  const pp = Math.round(dp / PAGES * 100);
+  const ep = Math.round(de / TOTAL_EFF * 100);
+  document.getElementById('s-done').textContent = dp;
+  document.getElementById('s-left').textContent = PAGES - dp;
+  document.getElementById('s-eff').textContent  = Math.round(de);
+  document.getElementById('s-pct').textContent  = pp + '%';
+  document.getElementById('bar-pages').style.width = pp + '%';
+  document.getElementById('bar-eff').style.width   = ep + '%';
+  document.getElementById('lbl-pages').textContent = `${dp} / ${PAGES}`;
+  document.getElementById('lbl-eff').innerHTML = `${Math.round(de)} / <span id="tot-eff">${Math.round(TOTAL_EFF)}</span>`;
+}
+
+render();
+</script>
+</body>
+</html>
